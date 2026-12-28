@@ -1,0 +1,8 @@
+// Maven Central ve eklenti sitesi bu ağdan 429 veriyor: Central içeriği Google'ın resmî aynasından gelir.
+def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def swap = { repos -> repos.withType(MavenArtifactRepository).configureEach { r ->
+  def u = r.url.toString()
+  if (u =~ /repo\.maven\.apache\.org|repo1\.maven\.org/) r.setUrl(mirror)
+  if (u =~ /plugins\.gradle\.org/) r.content { c -> ['org\\.jetbrains.*', 'com\\.google.*', 'com\\.squareup.*', 'org\\.ow2.*', 'com\\.android.*', 'androidx.*', 'org\\.apache.*', 'commons-.*'].each { c.excludeGroupByRegex(it) } } } }
+beforeSettings { s -> [s.pluginManagement.repositories, s.buildscript.repositories].each { rs -> rs.maven { url = mirror }; rs.google(); rs.gradlePluginPortal() }; swap(s.pluginManagement.repositories); swap(s.dependencyResolutionManagement.repositories); swap(s.buildscript.repositories) }
+allprojects { p -> p.buildscript.repositories.maven { url = mirror }; p.repositories.maven { url = mirror }; swap(buildscript.repositories); swap(repositories) }

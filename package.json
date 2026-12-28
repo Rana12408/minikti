@@ -1,0 +1,40 @@
+{
+  "name": "minikti",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "expo": "~58.1.5",
+    "expo-camera": "~58.0.15",
+    "expo-file-system": "~58.0.18",
+    "expo-image-manipulator": "~58.0.16",
+    "expo-image-picker": "~58.0.10",
+    "expo-keep-awake": "~58.0.4",
+    "expo-media-library": "~58.0.15",
+    "expo-sharing": "~58.0.25",
+    "expo-splash-screen": "~58.0.16",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-webview": "^14.0.1"
+  },
+  "scripts": {
+    "build:web": "node web-astryx/build.mjs",
+    "start": "npm run build:web && expo start",
+    "android": "npm run build:web && expo run:android",
+    "ios": "npm run build:web && expo run:ios",
+    "test": "npm run build:web && node --experimental-default-type=module web/test/run.mjs",
+    "postinstall": "node web-astryx/build.mjs"
+  },
+  "private": true,
+  "devDependencies": {
+    "@astryxdesign/core": "^0.7.36",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/comforter": "^6.0.1",
+    "@stylexjs/stylex": "^0.19.2",
+    "esbuild": "^0.28.2",
+    "mediabunny": "^1.66.8",
+    "playwright-core": "^1.66.1",
+    "react-dom": "^19.3.0"
+  }
+}

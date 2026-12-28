@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+android/
+ios/
+dist/
+src/web-page.generated.js
+web-astryx/demo/app.html
+*.apk
+*.zip
